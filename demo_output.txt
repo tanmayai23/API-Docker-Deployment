@@ -1,0 +1,62 @@
+================================================================
+ Customer Churn Prediction API  -  end-to-end local run
+ Host: http://127.0.0.1:8000        Server: uvicorn (Python 3.13)
+ Date: Tue, May 19, 2026 10:17:21 AM
+================================================================
+
+$ uvicorn app.main:app --host 127.0.0.1 --port 8000
+
+--------  GET /  --------
+{"message":"Customer Churn Prediction API is running"}
+HTTP 200   time=0.028377s
+
+--------  GET /docs  (Swagger UI)  --------
+HTTP 200   1028 bytes   time=0.001825s
+<title>Customer Churn Prediction API - Swagger UI</title>
+
+--------  GET /openapi.json  --------
+title  : Customer Churn Prediction API
+paths  : ['/', '/predict']
+schemas: ['ChurnInput', 'HTTPValidationError', 'ValidationError']
+
+--------  POST /predict  (sample_request.json: Female / fiber / month-to-month / 12mo)  --------
+request:
+{
+  "gender": "Female",
+  "SeniorCitizen": 0,
+  "Partner": "Yes",
+  "Dependents": "No",
+  "tenure": 12,
+  "PhoneService": "Yes",
+  "MultipleLines": "No",
+  "InternetService": "Fiber optic",
+  "OnlineSecurity": "No",
+  "OnlineBackup": "Yes",
+  "DeviceProtection": "No",
+  "TechSupport": "No",
+  "StreamingTV": "Yes",
+  "StreamingMovies": "Yes",
+  "Contract": "Month-to-month",
+  "PaperlessBilling": "Yes",
+  "PaymentMethod": "Electronic check",
+  "MonthlyCharges": 89.5,
+  "TotalCharges": 1074.0
+}
+
+response:
+{"churn_prediction":1,"churn_probability":0.7159}
+HTTP 200   time=0.015070s
+
+--------  POST /predict  (short-tenure / 1mo / no add-ons)  --------
+request: {"gender":"Male","SeniorCitizen":1,"Partner":"No","Dependents":"No","tenure":1,"PhoneService":"Yes","MultipleLines":"No","InternetService":"Fiber optic","OnlineSecurity":"No","OnlineBackup":"No","DeviceProtection":"No","TechSupport":"No","StreamingTV":"No","StreamingMovies":"No","Contract":"Month-to-month","PaperlessBilling":"Yes","PaymentMethod":"Electronic check","MonthlyCharges":75.0,"TotalCharges":75.0}
+response:
+{"churn_prediction":1,"churn_probability":0.7159}
+HTTP 200   time=0.009246s
+
+--------  POST /predict  (long-tenure / 72mo / two-year contract / all add-ons)  --------
+request: {"gender":"Female","SeniorCitizen":0,"Partner":"Yes","Dependents":"Yes","tenure":72,"PhoneService":"Yes","MultipleLines":"Yes","InternetService":"DSL","OnlineSecurity":"Yes","OnlineBackup":"Yes","DeviceProtection":"Yes","TechSupport":"Yes","StreamingTV":"Yes","StreamingMovies":"Yes","Contract":"Two year","PaperlessBilling":"No","PaymentMethod":"Bank transfer (automatic)","MonthlyCharges":65.0,"TotalCharges":4680.0}
+response:
+{"churn_prediction":0,"churn_probability":0.01}
+HTTP 200   time=0.008828s
+
+=================  ALL ENDPOINTS PASS  =================
